@@ -1,0 +1,34 @@
+# 模型与验收
+
+## 0.3.0 实景素材
+
+- **永宁门**。摄影测量网格和原始色彩贴图由 Fengze Cao、Yixuan Xie 采集，FUNES.WORLD 发布。转换为 GLB 时按城墙尺度校正、剔除脱离主体的扫描碎片、压缩贴图，并匹配总览、墙顶与门洞站位。远处天空和采集范围外的铺地是补衬。[模型档案](https://funes.world/entities/yongning-gate-of-xi-an-city-wall/models/hqgwksmaymagebr6vpub90a2) · [城墙尺度](https://zygh.xa.gov.cn/ztzl/yhyshj/ggcx/cgal/1777896435710697474.html) · [墙顶渲染](screenshots/yongning-rampart.jpg)
+- **大雁塔**。塔外使用同一团队发布的摄影测量网格和原贴图，塔内使用 FUNES.WORLD 的全景照片，从拍摄点环顾。塔外网格按约 64 米校正高度，塔内照片缩放并投到球面。两个站点的 FUNES 素材遵循 CC BY-NC 4.0。[大雁塔原模](https://funes.world/entities/giant-wild-goose-pagoda/models/abya6svig3kzhozcwzxz6q28) · [塔内实拍](https://funes.world/entities/giant-wild-goose-pagoda/panoramas/g4nhj9hp11h2sia4cz69y44r) · [塔高资料](https://www.silkroadshow.cn/relics_15_show.html) · [许可](https://creativecommons.org/licenses/by-nc/4.0/)
+- **大雁塔封面**。源義信拍摄的塔外实景，裁切与缩放沿用 CC BY-SA 4.0。[原照片与许可](https://commons.wikimedia.org/wiki/File:2023-10-10_Giant_Wild_Goose_Pagoda_%E5%A4%A7%E9%9B%81%E5%A1%94_01.jpg)
+- **一号坑**。封面使用 Bencmq 的馆内全景，经裁切与缩放，沿用 CC BY-SA 3.0。坑道三维复原参照照片调整地面颗粒、陶土色与天窗照明。[照片来源](https://commons.wikimedia.org/wiki/File:Terracotta_Pit_1_Pano.JPG) · [许可](https://creativecommons.org/licenses/by-sa/3.0/) · [新版近景](screenshots/pit-v03.jpg)
+
+## 近景秦俑
+
+参考图和模型均由 Tripo 生成。以灰陶立姿武士为参考构图，选用图生 3D 精细几何与精细 PBR 贴图。独立 GLB 有 44,629 个三角面，贴图边长最高 2048 像素。运行资产校正到 1.77 米，足底对齐铺砖，两个近景站位各放一尊。生成参考图和三维模型共使用 70 点。[Tripo 图生 3D](https://developers.tripo3d.ai/zh/docs/generation-image-to-model/standard)
+
+- [参考图](../art/tripo/warrior-reference.png) · [Tripo 成品预览](screenshots/tripo-warrior.png)
+- [独立秦俑 GLB](../art/tripo/qin-warrior.glb) · [Tripo 原始 GLB](../art/tripo/qin-warrior-source.glb)
+- [坑道近景](screenshots/pit-trench.jpg) · [队列侧望](screenshots/pit-detail.jpg) · [PICO 模拟器侧望](screenshots/pico-detail.jpg)
+
+## 运行验证
+
+| 项目 | 结果 |
+| --- | --- |
+| PICO Emulator 6.1.0 | 三个景点均进场复测。检查一号坑近景、永宁门总览与墙顶、大雁塔外观、默认进入塔内全景和返回导览。点塔内标记作答后，进度写入本地。[塔内画面](screenshots/pico-v03-interior.jpg) |
+| 离线网页 | 三处景点、十个站位与十个看点通过。包括答错重试、解锁解释、刷新保留进度、塔内拖动和 760 像素宽视图 |
+| Android 构建 | APK 已签名，四个单元测试通过。Android Lint 为 0 错误、7 警告。三份 GLB 在 APK、网页内嵌文件和项目资产中逐字节一致 |
+| UI 规格 | JSON Schema、表面规则和 SpatialUI R1–R10 检查通过 |
+| PICO 真机 | 待复查读字距离、坐姿舒适度与持续运行性能 |
+
+进入 Stage 后按窗口 ID 最小化导览，退出前恢复该窗口。[PICO Spatial SDK · SpatialNavigator](https://developer.picoxr.com/spatial-api/6.1.9/spatialui/platform/com.pico.spatial.ui.platform.containers/-spatial-navigator/index.html)
+
+## 史料与其余俑阵
+
+展厅、坑道和三处观察位置是根据资料制作的遗址示意。三维场景中的 156 尊陶俑用于展现局部队列。博物院的一号坑资料提供遗址尺寸、布局和发掘背景。[秦始皇帝陵博物院 · 一号坑](https://www.bmy.com.cn/pitone.html)
+
+背景俑阵使用 John Fino 扫描、Scan the World 发布的三件素材。项目进行解码、减面、着色和摆放，扫描衍生网格遵循 CC BY-NC-SA 4.0。[Warrior](https://zenodo.org/records/21671020) · [Warrior 2](https://zenodo.org/records/21678909) · [Warrior 3](https://zenodo.org/records/21353189) · [许可文本](https://creativecommons.org/licenses/by-nc-sa/4.0/)

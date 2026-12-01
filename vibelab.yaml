@@ -1,0 +1,21 @@
+app:
+  name: "城迹·西安"
+  slogan: "可转头观察的西安文旅空间，兵马俑、永宁门、大雁塔"
+  description: "【PICO Space Program 参赛作品】《城迹·西安》是可转头观察的空间文旅导览，收录兵马俑一号坑、城墙永宁门与大雁塔三处景点。一号坑以馆内照片作封面、三维复原保护大厅与俑列，前排采用 Tripo 秦俑；永宁门采用摄影测量模型，可观察瓮城、箭楼与砖券；大雁塔含实地采集外观模型与塔内 360° 实拍。三处共十个观察站位，点选看点作答后解锁构造说明，答错可重试，进度保存在本机。原生版与离线网页共用 GLB 模型。"
+  tags: ["教育学习"]
+  category: application
+  icon: vibelab-assets/icon.png
+  landscape: vibelab-assets/landscape.png
+  detail_images: [vibelab-assets/detail-1.png]
+  videos: []
+version:
+  name: "0.3.0"
+  notes: "城迹·西安 0.3.0：三处景点十个站位，看点答题解锁解说，原生版与离线网页共用 GLB 模型。"
+build:
+  repo_url: ""
+  repo_visibility: "public"
+  tech_stack: android_spatial
+  ai_tool: ""
+  ai_model: ""
+  features: [hand_tracking]
+  teammates: []

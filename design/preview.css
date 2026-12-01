@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin:0; min-height:100svh; padding:28px 16px; background-color:#dad6d3; background-image:none;
+  color:var(--ink); font-family:"Rethink Sans","PingFang SC",system-ui,sans-serif;
+  display:grid; place-items:center; -webkit-font-smoothing:antialiased; }
+main { width:min(100%,var(--window-width)); }
+[data-kind="layout"] { display:flex; min-width:0; }
+[data-kind="text"] { margin:0; }
+[data-design-surface] { background:var(--pico-design-surface-fill); }
+#catalog-root,#stage-root { border-radius:32px; background:var(--Background-MaterialRegular,rgba(255,255,255,.34));
+  box-shadow:0 22px 76px rgba(46,34,20,.14); }
+#catalog-visual, #scene { display:block; width:100%; min-width:0; overflow:hidden; border-radius:20px; }
+#catalog-visual { aspect-ratio:2.18; object-fit:cover; }
+#city-options:empty, #discovery-actions:empty { display:none; }
+#site-options, #city-options, #discovery-actions { flex-wrap:wrap; }
+#scene { position:relative; height:clamp(288px,56vh,620px); }
+#scene canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
+#scene canvas:active { cursor:grabbing; }
+#scene-point { position:absolute; transform:translate(-50%,-50%); filter:drop-shadow(0 3px 10px rgba(0,0,0,.35)); white-space:nowrap; }
+#scene-point[hidden] { display:none; }
+#stage-controls { min-height:96px; }
+#controls { flex-wrap:wrap; }
+#view-caption { font-size:13px !important; opacity:.66; }
+#view-note { max-width:75ch; padding:10px 14px; white-space:pre-line; }
+#view-note:empty { display:none; }
+#site-progress { opacity:.66; }
+#enter,#return { flex-shrink:0; }
+#enter { align-self:center; }
+@media(max-width:620px) {
+ body { padding:8px; }
+ #catalog-root,#stage-root { padding:16px !important; border-radius:22px; }
+ #catalog-visual { aspect-ratio:1.40; }
+ #city { font-size:38px !important; line-height:46px !important; }
+ #region { align-self:center; }
+ #catalog-info { flex-direction:column !important; align-items:flex-start !important; }
+ #enter { align-self:flex-start; }
+ #scene { height:52vh; border-radius:14px; }
+ #stage-header { flex-wrap:wrap; }
+}

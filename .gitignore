@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.iml
+.scratch/
+node_modules/
+.build/
+releases/
+dist/
+*.apk
+*.aab
+.vibelab/

@@ -1,0 +1,375 @@
+{
+  "copy": {
+    "brand": "城迹",
+    "catalog": "城市导览",
+    "loading": "正在打开场景…",
+    "failed": "场景无法加载。",
+    "retry": "重试",
+    "sceneLabel": "三维示意",
+    "draghint": "拖动环顾，点击看点",
+    "returnLabel": "返回导览",
+    "progress": "已观察 {seen}/{total}",
+    "discover": "查看看点",
+    "reconsider": "再看看眼前的构造，也可以重新选择。",
+    "marker": "观察{title}"
+  },
+  "cities": [
+    {
+      "id": "xian",
+      "name": "西安",
+      "sites": [
+        {
+          "id": "pit-one",
+          "district": "陕西 · 西安 · 临潼",
+          "name": "秦始皇兵马俑 · 一号坑",
+          "shortName": "兵马俑一号坑",
+          "lead": "从馆内实拍看俑坑的整体规模，再进入三维复原观察隔梁、俑阵和近景秦俑。",
+          "caption": "秦始皇帝陵博物院 · 三维复原",
+          "asset": "scenes/pit-one.glb",
+          "cover": "covers/pit-one.jpg",
+          "source": "https://www.bmy.com.cn/pitone.html",
+          "views": [
+            {
+              "id": "overlook",
+              "name": "坑沿总览",
+              "eye": [
+                0,
+                4.63,
+                8.8
+              ],
+              "look": [
+                -0.72,
+                0.16,
+                -14.7
+              ],
+              "note": "从坑沿向内看。夯土隔梁把俑坑分成长条空间，陶俑沿通道排列。",
+              "discovery": {
+                "title": "夯土隔梁",
+                "anchor": [
+                  3.55,
+                  3.05,
+                  1.3
+                ],
+                "question": "两列陶俑之间的土梁，把坑道分成什么样的空间？",
+                "choices": [
+                  "狭长的通道",
+                  "开阔的圆厅"
+                ],
+                "answer": 0,
+                "explanation": "俑坑里的夯土隔梁划出一条条狭长空间。站在坑沿，能顺着隔梁看懂队列。"
+              }
+            },
+            {
+              "id": "trench",
+              "name": "坑道近景",
+              "eye": [
+                -1.94,
+                1.58,
+                1.34
+              ],
+              "look": [
+                -1.77,
+                1.23,
+                -10.8
+              ],
+              "note": "和陶俑站在相近高度。目光越过前排，沿着俑列看向坑道深处。",
+              "discovery": {
+                "title": "俑阵方向",
+                "anchor": [
+                  -3.05,
+                  1.58,
+                  -1.28
+                ],
+                "question": "沿着前排向深处看，俑阵主要怎样排列？",
+                "choices": [
+                  "围成圆圈",
+                  "沿坑道纵深成列"
+                ],
+                "answer": 1,
+                "explanation": "视线沿铺地向深处延伸，前后多尊陶俑排成纵列。"
+              }
+            },
+            {
+              "id": "detail",
+              "name": "队列侧望",
+              "eye": [
+                2.55,
+                1.62,
+                -0.15
+              ],
+              "look": [
+                1.08,
+                1.36,
+                -5.3
+              ],
+              "note": "斜视前排，留意层叠甲片、头部轮廓和衣褶。此近景陶俑由 Tripo 生成。",
+              "discovery": {
+                "title": "武士甲片",
+                "anchor": [
+                  1.6,
+                  1.6,
+                  -1.75
+                ],
+                "question": "这尊近景秦俑的护甲表面呈现什么形状？",
+                "choices": [
+                  "平整的一整片",
+                  "多排重叠的甲片"
+                ],
+                "answer": 1,
+                "explanation": "肩部和胸前可以看到层叠的甲片及铆钉。这尊近景秦俑由 Tripo 生成。"
+              }
+            }
+          ],
+          "enterLabel": "进入一号坑",
+          "medium": "三维复原"
+        },
+        {
+          "id": "yongning",
+          "district": "陕西 · 西安 · 碑林",
+          "name": "西安城墙 · 永宁门",
+          "shortName": "城墙永宁门",
+          "lead": "沿南侧中轴线观察月城、箭楼和正楼。进入现场摄影测量模型，查看城墙与门洞。",
+          "caption": "西安城墙永宁门 · 摄影测量",
+          "enterLabel": "进入永宁门",
+          "asset": "scenes/yongning.glb",
+          "cover": "covers/yongning.jpg",
+          "source": "https://funes.world/entities/yongning-gate-of-xi-an-city-wall/models/hqgwksmaymagebr6vpub90a2",
+          "views": [
+            {
+              "id": "gate-overview",
+              "name": "门楼总览",
+              "eye": [
+                33.6,
+                37.56,
+                120.0
+              ],
+              "look": [
+                0,
+                16.92,
+                13.8
+              ],
+              "note": "沿南侧中轴线看桥、月城与箭楼，留意门楼正面的细小开口。",
+              "discovery": {
+                "title": "箭楼",
+                "anchor": [
+                  13.44,
+                  24.96,
+                  33.36
+                ],
+                "question": "中间那座箭楼朝外的一面，排列着什么？",
+                "choices": [
+                  "成排的小窗",
+                  "一面通透的玻璃窗"
+                ],
+                "answer": 0,
+                "explanation": "箭楼面向城外的一侧可看到成排开口。箭楼与正楼之间是瓮城。"
+              }
+            },
+            {
+              "id": "gate-rampart",
+              "name": "登上城墙",
+              "eye": [
+                47.04,
+                14.88,
+                -46.44
+              ],
+              "look": [
+                0,
+                5.16,
+                -28.8
+              ],
+              "note": "从瓮城侧墙向下看，注意两道门之间的院落和两侧墙体。",
+              "discovery": {
+                "title": "瓮城",
+                "anchor": [
+                  5.4,
+                  4.2,
+                  -30.84
+                ],
+                "question": "从城墙上向下看，两道城门之间是什么？",
+                "choices": [
+                  "墙体围合的院落",
+                  "一条无遮挡的街道"
+                ],
+                "answer": 0,
+                "explanation": "两道城门与两侧墙体围成瓮城。站在高处能看见完整的围合关系。"
+              }
+            },
+            {
+              "id": "gate-arch",
+              "name": "瓮城看门洞",
+              "eye": [
+                13.92,
+                1.74,
+                -31.8
+              ],
+              "look": [
+                0,
+                5.16,
+                -56.76
+              ],
+              "note": "从瓮城回望正楼下的城门。留意拱顶、题额和两侧延伸的墙体。",
+              "discovery": {
+                "title": "门洞砖券",
+                "anchor": [
+                  1.32,
+                  6.18,
+                  -52.68
+                ],
+                "question": "门洞上部的砖排列成什么形状？",
+                "choices": [
+                  "横向直梁",
+                  "弧形砖券"
+                ],
+                "answer": 1,
+                "explanation": "砖券沿拱弧排列，门洞里面也延续着拱形的顶部。"
+              }
+            }
+          ],
+          "environment": "outdoor",
+          "photogrammetry": true,
+          "medium": "摄影测量"
+        },
+        {
+          "id": "wild-goose",
+          "district": "陕西 · 西安 · 雁塔",
+          "name": "大慈恩寺 · 大雁塔",
+          "shortName": "大雁塔",
+          "lead": "先从实拍点环顾塔内，再到室外的摄影测量模型看檐口和券门。",
+          "caption": "大雁塔 · 摄影测量",
+          "enterLabel": "进入大雁塔",
+          "asset": "scenes/wild-goose.glb",
+          "cover": "covers/wild-goose.jpg",
+          "source": "https://funes.world/entities/giant-wild-goose-pagoda/models/abya6svig3kzhozcwzxz6q28",
+          "views": [
+            {
+              "id": "tower-interior",
+              "name": "塔内全景",
+              "medium": "360° 实拍",
+              "caption": "大雁塔塔内 · 360° 实拍",
+              "eye": [
+                0,
+                -185,
+                0
+              ],
+              "look": [
+                2.0372,
+                -185.066,
+                -6.6967
+              ],
+              "note": "从原拍摄点环顾塔内，查看楼梯、券窗和展柜。",
+              "discovery": {
+                "title": "塔内楼梯",
+                "anchor": [
+                  6.0214,
+                  -182.844,
+                  -6.332
+                ],
+                "question": "看右侧，连通上下楼层的是哪种构件？",
+                "choices": [
+                  "木楼梯",
+                  "坡道"
+                ],
+                "answer": 0,
+                "explanation": "实拍里可见木楼梯，它沿室内转折连接不同楼层。"
+              }
+            },
+            {
+              "id": "tower-overview",
+              "name": "塔前总览",
+              "eye": [
+                12.5,
+                2.05,
+                74.5
+              ],
+              "look": [
+                0,
+                30.1,
+                -0.5
+              ],
+              "note": "从塔前看整体，屋檐之间的高度变化可直接从实地采集的外立面辨认。",
+              "discovery": {
+                "title": "七层砖塔",
+                "anchor": [
+                  7.6,
+                  23.8,
+                  15
+                ],
+                "question": "现在的大雁塔，从下往上能数出几层？",
+                "choices": [
+                  "七层",
+                  "九层"
+                ],
+                "answer": 0,
+                "explanation": "大雁塔现为七层砖塔，是丝绸之路长安至天山廊道路网的遗产点之一。"
+              }
+            },
+            {
+              "id": "tower-arch",
+              "name": "塔下看券门",
+              "eye": [
+                -3.6,
+                5.86,
+                24.3
+              ],
+              "look": [
+                0,
+                7.3,
+                13.1
+              ],
+              "note": "在塔前平台看底层券门，靠近时能辨认真实砖面和拱口轮廓。",
+              "discovery": {
+                "title": "券门",
+                "anchor": [
+                  1.35,
+                  7.45,
+                  14.55
+                ],
+                "question": "塔底这处开口的上沿是什么形状？",
+                "choices": [
+                  "平直形",
+                  "圆拱形"
+                ],
+                "answer": 1,
+                "explanation": "从正面能看到圆拱形券门。大雁塔底层的石门框和门楣还保留了唐代线刻。"
+              }
+            },
+            {
+              "id": "tower-eaves",
+              "name": "侧院仰望",
+              "eye": [
+                32,
+                3.8,
+                39.5
+              ],
+              "look": [
+                0,
+                23.2,
+                0
+              ],
+              "note": "从外侧斜看两面，比较各层塔身宽度及檐口。",
+              "discovery": {
+                "title": "仿木砖构",
+                "anchor": [
+                  9.1,
+                  18.7,
+                  11.8
+                ],
+                "question": "从侧面看，上面的塔层比下面的塔层怎样？",
+                "choices": [
+                  "更宽",
+                  "逐层收窄"
+                ],
+                "answer": 1,
+                "explanation": "塔身逐层收分。墙面用砖砌出柱、枋等仿木构件，勾勒出类似楼阁的层次。"
+              }
+            }
+          ],
+          "environment": "outdoor",
+          "photogrammetry": true,
+          "medium": "摄影测量"
+        }
+      ]
+    }
+  ]
+}

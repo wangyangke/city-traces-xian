@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">城迹·西安</string>
+    <style name="Theme.Voyage" parent="android:Theme.Translucent.NoTitleBar.Fullscreen" />
+</resources>

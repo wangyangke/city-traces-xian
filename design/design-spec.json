@@ -1,0 +1,1233 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "projectName": "城迹 · 西安",
+    "sourceMode": "product_doc",
+    "revision": 5
+  },
+  "experience": {
+    "subject": "城市遗址参观",
+    "user": "希望提前或远程了解西安遗址空间的中文用户",
+    "context": "静坐或站立，浏览目录后自主进入遗址场景",
+    "singleJob": "在西安三处遗址中认出关键构造及其与周围空间的关系",
+    "space": "full",
+    "form": "stage_full",
+    "signature": "从原位看点观察、作答，再从相邻站位回看"
+  },
+  "theme": {
+    "scheme": "vibrant",
+    "colorScheme": {
+      "fillPrimary": {
+        "source": "vibrant",
+        "role": "fillPrimary"
+      },
+      "fillSecondary": {
+        "source": "vibrant",
+        "role": "fillSecondary"
+      },
+      "fillTertiary": {
+        "source": "vibrant",
+        "role": "fillTertiary"
+      },
+      "fillLight": {
+        "source": "vibrant",
+        "role": "fillLight"
+      },
+      "labelPrimaryLight": {
+        "source": "vibrant",
+        "role": "labelPrimaryLight"
+      },
+      "labelPrimary": {
+        "source": "vibrant",
+        "role": "labelPrimary"
+      },
+      "labelSecondary": {
+        "source": "vibrant",
+        "role": "labelSecondary"
+      },
+      "labelTertiary": {
+        "source": "vibrant",
+        "role": "labelTertiary"
+      },
+      "labelQuaternary": {
+        "source": "vibrant",
+        "role": "labelQuaternary"
+      },
+      "lightenHover": {
+        "source": "vibrant",
+        "role": "lightenHover"
+      },
+      "lightenPressed": {
+        "source": "vibrant",
+        "role": "lightenPressed"
+      },
+      "error": {
+        "source": "vibrant",
+        "role": "error"
+      },
+      "alert": {
+        "source": "vibrant",
+        "role": "alert"
+      },
+      "passable": {
+        "source": "vibrant",
+        "role": "passable"
+      },
+      "interaction": {
+        "source": "vibrant",
+        "role": "interaction"
+      },
+      "dividerLine": {
+        "source": "vibrant",
+        "role": "dividerLine"
+      }
+    },
+    "brandColors": {
+      "ink": "#232322",
+      "paper": "#FCF4E7",
+      "bronze": "#DCBA86"
+    },
+    "typography": {
+      "city": {
+        "family": "Noto Serif SC",
+        "sizeDp": 48,
+        "lineHeightDp": 56,
+        "weight": 700
+      },
+      "heading": {
+        "family": "Noto Serif SC",
+        "sizeDp": 28,
+        "lineHeightDp": 36,
+        "weight": 700
+      },
+      "caption": {
+        "family": "Rethink Sans",
+        "sizeDp": 15,
+        "lineHeightDp": 23,
+        "weight": 600
+      },
+      "body": {
+        "family": "Rethink Sans",
+        "sizeDp": 18,
+        "lineHeightDp": 26,
+        "weight": 400
+      }
+    },
+    "spacing": {
+      "small": 8,
+      "regular": 16,
+      "medium": 24,
+      "large": 32
+    }
+  },
+  "surfaces": [
+    {
+      "id": "catalog",
+      "type": "planar",
+      "rootNodeId": "catalog-root",
+      "defaultSize": {
+        "width": 1160,
+        "height": 780,
+        "unit": "dp"
+      },
+      "minSize": {
+        "width": 760,
+        "height": 620,
+        "unit": "dp"
+      },
+      "maxSize": {
+        "width": 1160,
+        "height": 780,
+        "unit": "dp"
+      }
+    },
+    {
+      "id": "tour",
+      "type": "stage_full",
+      "rootNodeId": "stage-root",
+      "defaultSize": {
+        "width": 32,
+        "height": 14.5,
+        "depth": 65,
+        "unit": "m"
+      },
+      "minSize": {
+        "width": 32,
+        "height": 14.5,
+        "depth": 65,
+        "unit": "m"
+      },
+      "maxSize": {
+        "width": 32,
+        "height": 14.5,
+        "depth": 65,
+        "unit": "m"
+      },
+      "placement": {
+        "controlPanel": {
+          "x": 0,
+          "y": 0.98,
+          "z": -1.68
+        }
+      }
+    }
+  ],
+  "initialStateId": "catalog",
+  "states": [
+    {
+      "id": "catalog",
+      "surfaceRoots": {
+        "catalog": "catalog-root"
+      }
+    },
+    {
+      "id": "loading",
+      "surfaceRoots": {
+        "tour": "stage-root"
+      }
+    },
+    {
+      "id": "tour",
+      "surfaceRoots": {
+        "tour": "stage-root"
+      }
+    },
+    {
+      "id": "error",
+      "surfaceRoots": {
+        "tour": "stage-root"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "enter-site",
+      "from": "catalog",
+      "to": "loading",
+      "trigger": {
+        "nodeId": "enter",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "scene-ready",
+      "from": "loading",
+      "to": "tour",
+      "trigger": {
+        "nodeId": "scene",
+        "event": "loaded"
+      }
+    },
+    {
+      "id": "scene-failed",
+      "from": "loading",
+      "to": "error",
+      "trigger": {
+        "nodeId": "scene",
+        "event": "failed"
+      }
+    },
+    {
+      "id": "retry-scene",
+      "from": "error",
+      "to": "loading",
+      "trigger": {
+        "nodeId": "retry",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "leave-stage-loading",
+      "from": "loading",
+      "to": "catalog",
+      "trigger": {
+        "nodeId": "return",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "leave-stage-tour",
+      "from": "tour",
+      "to": "catalog",
+      "trigger": {
+        "nodeId": "return",
+        "event": "click-action"
+      }
+    },
+    {
+      "id": "leave-stage-error",
+      "from": "error",
+      "to": "catalog",
+      "trigger": {
+        "nodeId": "return",
+        "event": "click-action"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "enter-site",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "enter-site"
+    },
+    {
+      "id": "scene-ready",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "scene-ready"
+    },
+    {
+      "id": "scene-failed",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "scene-failed"
+    },
+    {
+      "id": "retry-scene",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "retry-scene"
+    },
+    {
+      "id": "leave-stage-loading",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "leave-stage-loading"
+    },
+    {
+      "id": "leave-stage-tour",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "leave-stage-tour"
+    },
+    {
+      "id": "leave-stage-error",
+      "type": "transition",
+      "purpose": "导览状态转换",
+      "transitionId": "leave-stage-error"
+    },
+    {
+      "id": "leave-stage",
+      "type": "custom",
+      "purpose": "离开场景并恢复城市导览"
+    },
+    {
+      "id": "select-city",
+      "type": "custom",
+      "purpose": "切换城市与首个景点"
+    },
+    {
+      "id": "select-site",
+      "type": "custom",
+      "purpose": "切换景点预览"
+    },
+    {
+      "id": "select-view",
+      "type": "custom",
+      "purpose": "切换空间站位"
+    },
+    {
+      "id": "inspect-point",
+      "type": "custom",
+      "purpose": "打开当前站位看点"
+    },
+    {
+      "id": "answer-point",
+      "type": "custom",
+      "purpose": "回答观察问题并保存已完成记录"
+    }
+  ],
+  "dataCases": {
+    "normal": {
+      "state": "catalog"
+    },
+    "fallback": {
+      "state": "loading"
+    },
+    "error": {
+      "state": "error"
+    }
+  },
+  "nodes": [
+    {
+      "id": "catalog-root",
+      "kind": "layout",
+      "children": [
+        "catalog-header",
+        "city-options",
+        "site-options",
+        "catalog-visual",
+        "catalog-info"
+      ],
+      "layout": {
+        "mode": "column",
+        "paddingDp": 32,
+        "gapDp": 20
+      }
+    },
+    {
+      "id": "catalog-header",
+      "kind": "layout",
+      "children": [
+        "city",
+        "region"
+      ],
+      "layout": {
+        "mode": "row",
+        "justify": "space-between",
+        "align": "end",
+        "gapDp": 16
+      }
+    },
+    {
+      "id": "city",
+      "kind": "text",
+      "content": "西安",
+      "textStyle": {
+        "typography": "city",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "cityName"
+      }
+    },
+    {
+      "id": "region",
+      "kind": "text",
+      "content": "陕西 · 西安 · 临潼",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "district"
+      }
+    },
+    {
+      "id": "catalog-visual",
+      "kind": "media",
+      "assetId": "pit-cover",
+      "accessibilityLabel": "从坑沿俯看一号坑的三维场景",
+      "bindings": {
+        "asset": "siteCover"
+      }
+    },
+    {
+      "id": "catalog-info",
+      "kind": "layout",
+      "children": [
+        "intro",
+        "enter"
+      ],
+      "layout": {
+        "mode": "row",
+        "justify": "space-between",
+        "align": "center",
+        "gapDp": 24
+      }
+    },
+    {
+      "id": "intro",
+      "kind": "layout",
+      "children": [
+        "site-name",
+        "site-intro",
+        "site-progress"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 6
+      }
+    },
+    {
+      "id": "site-name",
+      "kind": "text",
+      "content": "秦始皇兵马俑 · 一号坑",
+      "textStyle": {
+        "typography": "heading",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "siteName"
+      }
+    },
+    {
+      "id": "site-intro",
+      "kind": "text",
+      "content": "从坑沿俯看队列，再走进坑道近距离观察陶俑的甲片与姿态。",
+      "textStyle": {
+        "typography": "body",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "siteLead"
+      }
+    },
+    {
+      "id": "enter",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "进入一号坑"
+      },
+      "events": {
+        "click-action": "enter-site"
+      },
+      "bindings": {
+        "text": "enterLabel"
+      }
+    },
+    {
+      "id": "stage-root",
+      "kind": "layout",
+      "children": [
+        "stage-header",
+        "scene",
+        "stage-controls"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 16,
+        "paddingDp": 24
+      }
+    },
+    {
+      "id": "stage-header",
+      "kind": "layout",
+      "children": [
+        "scene-name",
+        "return"
+      ],
+      "layout": {
+        "mode": "row",
+        "justify": "space-between",
+        "align": "center",
+        "gapDp": 12
+      }
+    },
+    {
+      "id": "scene-name",
+      "kind": "text",
+      "content": "秦始皇兵马俑 · 一号坑",
+      "textStyle": {
+        "typography": "heading",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "siteName"
+      }
+    },
+    {
+      "id": "return",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "返回西安"
+      },
+      "events": {
+        "click-action": "leave-stage"
+      },
+      "bindings": {
+        "text": "returnLabel"
+      }
+    },
+    {
+      "id": "scene",
+      "kind": "domain_visual",
+      "rendererKey": "pit-scene",
+      "purpose": "用真实尺度关系观察遗址建筑，以相邻点位观察不同构造",
+      "accessibilityLabel": "西安遗址三维场景",
+      "props": {
+        "copy": {
+          "brand": "城迹",
+          "catalog": "城市导览",
+          "loading": "正在打开场景…",
+          "failed": "场景无法加载。",
+          "retry": "重试",
+          "sceneLabel": "三维示意",
+          "draghint": "拖动环顾，点击看点",
+          "returnLabel": "返回导览",
+          "progress": "已观察 {seen}/{total}",
+          "discover": "查看看点",
+          "reconsider": "再看看眼前的构造，也可以重新选择。",
+          "marker": "观察{title}"
+        },
+        "cities": [
+          {
+            "id": "xian",
+            "name": "西安",
+            "sites": [
+              {
+                "id": "pit-one",
+                "district": "陕西 · 西安 · 临潼",
+                "name": "秦始皇兵马俑 · 一号坑",
+                "shortName": "兵马俑一号坑",
+                "lead": "从馆内实拍看俑坑的整体规模，再进入三维复原观察隔梁、俑阵和近景秦俑。",
+                "caption": "秦始皇帝陵博物院 · 三维复原",
+                "asset": "scenes/pit-one.glb",
+                "cover": "covers/pit-one.jpg",
+                "source": "https://www.bmy.com.cn/pitone.html",
+                "views": [
+                  {
+                    "id": "overlook",
+                    "name": "坑沿总览",
+                    "eye": [
+                      0,
+                      4.63,
+                      8.8
+                    ],
+                    "look": [
+                      -0.72,
+                      0.16,
+                      -14.7
+                    ],
+                    "note": "从坑沿向内看。夯土隔梁把俑坑分成长条空间，陶俑沿通道排列。",
+                    "discovery": {
+                      "title": "夯土隔梁",
+                      "anchor": [
+                        3.55,
+                        3.05,
+                        1.3
+                      ],
+                      "question": "两列陶俑之间的土梁，把坑道分成什么样的空间？",
+                      "choices": [
+                        "狭长的通道",
+                        "开阔的圆厅"
+                      ],
+                      "answer": 0,
+                      "explanation": "俑坑里的夯土隔梁划出一条条狭长空间。站在坑沿，能顺着隔梁看懂队列。"
+                    }
+                  },
+                  {
+                    "id": "trench",
+                    "name": "坑道近景",
+                    "eye": [
+                      -1.94,
+                      1.58,
+                      1.34
+                    ],
+                    "look": [
+                      -1.77,
+                      1.23,
+                      -10.8
+                    ],
+                    "note": "和陶俑站在相近高度。目光越过前排，沿着俑列看向坑道深处。",
+                    "discovery": {
+                      "title": "俑阵方向",
+                      "anchor": [
+                        -3.05,
+                        1.58,
+                        -1.28
+                      ],
+                      "question": "沿着前排向深处看，俑阵主要怎样排列？",
+                      "choices": [
+                        "围成圆圈",
+                        "沿坑道纵深成列"
+                      ],
+                      "answer": 1,
+                      "explanation": "视线沿铺地向深处延伸，前后多尊陶俑排成纵列。"
+                    }
+                  },
+                  {
+                    "id": "detail",
+                    "name": "队列侧望",
+                    "eye": [
+                      2.55,
+                      1.62,
+                      -0.15
+                    ],
+                    "look": [
+                      1.08,
+                      1.36,
+                      -5.3
+                    ],
+                    "note": "斜视前排，留意层叠甲片、头部轮廓和衣褶。此近景陶俑由 Tripo 生成。",
+                    "discovery": {
+                      "title": "武士甲片",
+                      "anchor": [
+                        1.6,
+                        1.6,
+                        -1.75
+                      ],
+                      "question": "这尊近景秦俑的护甲表面呈现什么形状？",
+                      "choices": [
+                        "平整的一整片",
+                        "多排重叠的甲片"
+                      ],
+                      "answer": 1,
+                      "explanation": "肩部和胸前可以看到层叠的甲片及铆钉。这尊近景秦俑由 Tripo 生成。"
+                    }
+                  }
+                ],
+                "enterLabel": "进入一号坑",
+                "medium": "三维复原"
+              },
+              {
+                "id": "yongning",
+                "district": "陕西 · 西安 · 碑林",
+                "name": "西安城墙 · 永宁门",
+                "shortName": "城墙永宁门",
+                "lead": "沿南侧中轴线观察月城、箭楼和正楼。进入现场摄影测量模型，查看城墙与门洞。",
+                "caption": "西安城墙永宁门 · 摄影测量",
+                "enterLabel": "进入永宁门",
+                "asset": "scenes/yongning.glb",
+                "cover": "covers/yongning.jpg",
+                "source": "https://funes.world/entities/yongning-gate-of-xi-an-city-wall/models/hqgwksmaymagebr6vpub90a2",
+                "views": [
+                  {
+                    "id": "gate-overview",
+                    "name": "门楼总览",
+                    "eye": [
+                      33.6,
+                      37.56,
+                      120.0
+                    ],
+                    "look": [
+                      0,
+                      16.92,
+                      13.8
+                    ],
+                    "note": "沿南侧中轴线看桥、月城与箭楼，留意门楼正面的细小开口。",
+                    "discovery": {
+                      "title": "箭楼",
+                      "anchor": [
+                        13.44,
+                        24.96,
+                        33.36
+                      ],
+                      "question": "中间那座箭楼朝外的一面，排列着什么？",
+                      "choices": [
+                        "成排的小窗",
+                        "一面通透的玻璃窗"
+                      ],
+                      "answer": 0,
+                      "explanation": "箭楼面向城外的一侧可看到成排开口。箭楼与正楼之间是瓮城。"
+                    }
+                  },
+                  {
+                    "id": "gate-rampart",
+                    "name": "登上城墙",
+                    "eye": [
+                      47.04,
+                      14.88,
+                      -46.44
+                    ],
+                    "look": [
+                      0,
+                      5.16,
+                      -28.8
+                    ],
+                    "note": "从瓮城侧墙向下看，注意两道门之间的院落和两侧墙体。",
+                    "discovery": {
+                      "title": "瓮城",
+                      "anchor": [
+                        5.4,
+                        4.2,
+                        -30.84
+                      ],
+                      "question": "从城墙上向下看，两道城门之间是什么？",
+                      "choices": [
+                        "墙体围合的院落",
+                        "一条无遮挡的街道"
+                      ],
+                      "answer": 0,
+                      "explanation": "两道城门与两侧墙体围成瓮城。站在高处能看见完整的围合关系。"
+                    }
+                  },
+                  {
+                    "id": "gate-arch",
+                    "name": "瓮城看门洞",
+                    "eye": [
+                      13.92,
+                      1.74,
+                      -31.8
+                    ],
+                    "look": [
+                      0,
+                      5.16,
+                      -56.76
+                    ],
+                    "note": "从瓮城回望正楼下的城门。留意拱顶、题额和两侧延伸的墙体。",
+                    "discovery": {
+                      "title": "门洞砖券",
+                      "anchor": [
+                        1.32,
+                        6.18,
+                        -52.68
+                      ],
+                      "question": "门洞上部的砖排列成什么形状？",
+                      "choices": [
+                        "横向直梁",
+                        "弧形砖券"
+                      ],
+                      "answer": 1,
+                      "explanation": "砖券沿拱弧排列，门洞里面也延续着拱形的顶部。"
+                    }
+                  }
+                ],
+                "environment": "outdoor",
+                "photogrammetry": true,
+                "medium": "摄影测量"
+              },
+              {
+                "id": "wild-goose",
+                "district": "陕西 · 西安 · 雁塔",
+                "name": "大慈恩寺 · 大雁塔",
+                "shortName": "大雁塔",
+                "lead": "先从实拍点环顾塔内，再到室外的摄影测量模型看檐口和券门。",
+                "caption": "大雁塔 · 摄影测量",
+                "enterLabel": "进入大雁塔",
+                "asset": "scenes/wild-goose.glb",
+                "cover": "covers/wild-goose.jpg",
+                "source": "https://funes.world/entities/giant-wild-goose-pagoda/models/abya6svig3kzhozcwzxz6q28",
+                "views": [
+                  {
+                    "id": "tower-interior",
+                    "name": "塔内全景",
+                    "medium": "360° 实拍",
+                    "caption": "大雁塔塔内 · 360° 实拍",
+                    "eye": [
+                      0,
+                      -185,
+                      0
+                    ],
+                    "look": [
+                      2.0372,
+                      -185.066,
+                      -6.6967
+                    ],
+                    "note": "从原拍摄点环顾塔内，查看楼梯、券窗和展柜。",
+                    "discovery": {
+                      "title": "塔内楼梯",
+                      "anchor": [
+                        6.0214,
+                        -182.844,
+                        -6.332
+                      ],
+                      "question": "看右侧，连通上下楼层的是哪种构件？",
+                      "choices": [
+                        "木楼梯",
+                        "坡道"
+                      ],
+                      "answer": 0,
+                      "explanation": "实拍里可见木楼梯，它沿室内转折连接不同楼层。"
+                    }
+                  },
+                  {
+                    "id": "tower-overview",
+                    "name": "塔前总览",
+                    "eye": [
+                      12.5,
+                      2.05,
+                      74.5
+                    ],
+                    "look": [
+                      0,
+                      30.1,
+                      -0.5
+                    ],
+                    "note": "从塔前看整体，屋檐之间的高度变化可直接从实地采集的外立面辨认。",
+                    "discovery": {
+                      "title": "七层砖塔",
+                      "anchor": [
+                        7.6,
+                        23.8,
+                        15
+                      ],
+                      "question": "现在的大雁塔，从下往上能数出几层？",
+                      "choices": [
+                        "七层",
+                        "九层"
+                      ],
+                      "answer": 0,
+                      "explanation": "大雁塔现为七层砖塔，是丝绸之路长安至天山廊道路网的遗产点之一。"
+                    }
+                  },
+                  {
+                    "id": "tower-arch",
+                    "name": "塔下看券门",
+                    "eye": [
+                      -3.6,
+                      5.86,
+                      24.3
+                    ],
+                    "look": [
+                      0,
+                      7.3,
+                      13.1
+                    ],
+                    "note": "在塔前平台看底层券门，靠近时能辨认真实砖面和拱口轮廓。",
+                    "discovery": {
+                      "title": "券门",
+                      "anchor": [
+                        1.35,
+                        7.45,
+                        14.55
+                      ],
+                      "question": "塔底这处开口的上沿是什么形状？",
+                      "choices": [
+                        "平直形",
+                        "圆拱形"
+                      ],
+                      "answer": 1,
+                      "explanation": "从正面能看到圆拱形券门。大雁塔底层的石门框和门楣还保留了唐代线刻。"
+                    }
+                  },
+                  {
+                    "id": "tower-eaves",
+                    "name": "侧院仰望",
+                    "eye": [
+                      32,
+                      3.8,
+                      39.5
+                    ],
+                    "look": [
+                      0,
+                      23.2,
+                      0
+                    ],
+                    "note": "从外侧斜看两面，比较各层塔身宽度及檐口。",
+                    "discovery": {
+                      "title": "仿木砖构",
+                      "anchor": [
+                        9.1,
+                        18.7,
+                        11.8
+                      ],
+                      "question": "从侧面看，上面的塔层比下面的塔层怎样？",
+                      "choices": [
+                        "更宽",
+                        "逐层收窄"
+                      ],
+                      "answer": 1,
+                      "explanation": "塔身逐层收分。墙面用砖砌出柱、枋等仿木构件，勾勒出类似楼阁的层次。"
+                    }
+                  }
+                ],
+                "environment": "outdoor",
+                "photogrammetry": true,
+                "medium": "摄影测量"
+              }
+            ]
+          }
+        ]
+      },
+      "events": {
+        "loaded": "scene-ready",
+        "failed": "scene-failed"
+      },
+      "visibleInStates": [
+        "loading",
+        "tour"
+      ],
+      "children": [
+        "scene-point"
+      ]
+    },
+    {
+      "id": "stage-controls",
+      "kind": "layout",
+      "children": [
+        "view-info",
+        "discovery-actions",
+        "controls",
+        "retry"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "view-info",
+      "kind": "layout",
+      "children": [
+        "view-heading",
+        "view-caption",
+        "view-note"
+      ],
+      "layout": {
+        "mode": "column",
+        "gapDp": 5
+      }
+    },
+    {
+      "id": "view-heading",
+      "kind": "text",
+      "content": "坑沿总览",
+      "textStyle": {
+        "typography": "heading",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "viewName"
+      }
+    },
+    {
+      "id": "view-caption",
+      "kind": "text",
+      "content": "三维遗址示意",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "viewCaption"
+      }
+    },
+    {
+      "id": "view-note",
+      "kind": "text",
+      "content": "从坑沿向内看。夯土隔梁把俑坑分成长条空间，陶俑沿通道排列。",
+      "appearance": {
+        "fill": "ink",
+        "radiusDp": 18,
+        "opacity": 0.94
+      },
+      "textStyle": {
+        "typography": "body",
+        "color": "paper"
+      },
+      "bindings": {
+        "text": "viewNote"
+      }
+    },
+    {
+      "id": "controls",
+      "kind": "layout",
+      "children": [
+        "view-template"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 8
+      },
+      "visibleInStates": [
+        "tour"
+      ]
+    },
+    {
+      "id": "retry",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "重试"
+      },
+      "events": {
+        "click-action": "retry-scene"
+      },
+      "visibleInStates": [
+        "error"
+      ]
+    },
+    {
+      "id": "city-options",
+      "kind": "layout",
+      "children": [
+        "city-template"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "site-options",
+      "kind": "layout",
+      "children": [
+        "site-template"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 8
+      }
+    },
+    {
+      "id": "discovery-actions",
+      "kind": "layout",
+      "children": [
+        "inspect-button",
+        "answer-template"
+      ],
+      "layout": {
+        "mode": "row",
+        "gapDp": 8
+      },
+      "visibleInStates": [
+        "tour"
+      ]
+    },
+    {
+      "id": "city-template",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "城市"
+      },
+      "events": {
+        "click-action": "select-city"
+      },
+      "bindings": {
+        "repeat": "cities",
+        "text": "name",
+        "selected": "selected"
+      }
+    },
+    {
+      "id": "site-template",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "景点"
+      },
+      "events": {
+        "click-action": "select-site"
+      },
+      "bindings": {
+        "repeat": "sites",
+        "text": "shortName",
+        "selected": "selected"
+      }
+    },
+    {
+      "id": "view-template",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "站位"
+      },
+      "events": {
+        "click-action": "select-view"
+      },
+      "bindings": {
+        "repeat": "views",
+        "text": "name",
+        "selected": "selected"
+      }
+    },
+    {
+      "id": "answer-template",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "观察结果"
+      },
+      "events": {
+        "click-action": "answer-point"
+      },
+      "bindings": {
+        "repeat": "answers",
+        "text": "title"
+      }
+    },
+    {
+      "id": "inspect-button",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "查看看点"
+      },
+      "events": {
+        "click-action": "inspect-point"
+      },
+      "bindings": {
+        "text": "inspectLabel",
+        "visible": "canInspect"
+      }
+    },
+    {
+      "id": "scene-point",
+      "kind": "spatialui",
+      "component": "sui-button",
+      "props": {
+        "size": "regular",
+        "text": "建筑看点"
+      },
+      "events": {
+        "click-action": "inspect-point"
+      },
+      "bindings": {
+        "text": "pointTitle",
+        "visible": "hasPoint"
+      }
+    },
+    {
+      "id": "site-progress",
+      "kind": "text",
+      "content": "已观察 0/3",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "progress"
+      }
+    }
+  ],
+  "responsiveRules": [
+    {
+      "id": "catalog-narrow",
+      "surfaceId": "catalog",
+      "when": {
+        "maxWidthDp": 790
+      },
+      "overrides": [
+        {
+          "nodeId": "catalog-info",
+          "layout": {
+            "mode": "column",
+            "gapDp": 12,
+            "align": "start"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "pit-cover",
+      "kind": "image",
+      "src": "covers/pit-one.jpg",
+      "purpose": "Bencmq 拍摄的兵马俑一号坑馆内全景"
+    },
+    {
+      "id": "pit-one",
+      "kind": "model",
+      "src": "scenes/pit-one.glb",
+      "purpose": "一号坑参考格局、展厅和陶俑的完整场景"
+    },
+    {
+      "id": "yongning-cover",
+      "kind": "image",
+      "src": "covers/yongning.jpg",
+      "purpose": "本项目的摄影测量三维场景截图"
+    },
+    {
+      "id": "yongning",
+      "kind": "model",
+      "src": "scenes/yongning.glb",
+      "purpose": "FUNES.WORLD 永宁门摄影测量三维模型及原纹理"
+    },
+    {
+      "id": "wild-goose-cover",
+      "kind": "image",
+      "src": "covers/wild-goose.jpg",
+      "purpose": "源義信拍摄的大雁塔实景照片"
+    },
+    {
+      "id": "wild-goose",
+      "kind": "model",
+      "src": "scenes/wild-goose.glb",
+      "purpose": "FUNES.WORLD 大雁塔摄影测量三维模型和塔内真实全景"
+    }
+  ]
+}

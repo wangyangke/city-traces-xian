@@ -1,0 +1,37 @@
+City Traces · Xi’an | Pit 1 visual reconstruction
+
+The three terracotta meshes derive from scans by John Fino, published by
+Scan the World through MyMiniFactory and the 3DBigDataSpace archive.
+Warrior https://zenodo.org/records/21671020
+Warrior 2 https://zenodo.org/records/21678909
+Warrior 3 https://zenodo.org/records/21353189
+The scan-derived meshes are licensed under CC BY-NC-SA 4.0:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+This project decodes, retopologizes, rescales, recolors, and instances
+these meshes in its independently modeled exhibition hall.
+Historical reference: Emperor Qinshihuang’s Mausoleum Site Museum.
+https://www.bmy.com.cn/pitone.html
+
+Foreground Qin infantry statue: generated with Tripo AI. The locally
+authored scene places it in two foreground positions. The stand-alone
+reference and Tripo mesh are creative reconstructions.
+
+Pit 1 cover photograph: Bencmq, Terracotta Pit 1 Pano, CC BY-SA 3.0.
+The cover is cropped and resized; the derivative remains CC BY-SA 3.0.
+https://commons.wikimedia.org/wiki/File:Terracotta_Pit_1_Pano.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Pagoda cover photograph: 源義信, 2023-10-10 Giant Wild Goose Pagoda 大雁塔 01,
+CC BY-SA 4.0. The cover is cropped and resized under the same license.
+https://commons.wikimedia.org/wiki/File:2023-10-10_Giant_Wild_Goose_Pagoda_%E5%A4%A7%E9%9B%81%E5%A1%94_01.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Yongning Gate and Giant Wild Goose Pagoda exterior photogrammetry and
+original color atlases: Fengze Cao and Yixuan Xie / FUNES.WORLD.
+https://funes.world/entities/yongning-gate-of-xi-an-city-wall/models/hqgwksmaymagebr6vpub90a2
+https://funes.world/entities/giant-wild-goose-pagoda/models/abya6svig3kzhozcwzxz6q28
+Pagoda interior panorama from FUNES.WORLD:
+https://funes.world/entities/giant-wild-goose-pagoda/panoramas/g4nhj9hp11h2sia4cz69y44r
+These FUNES archive assets use CC BY-NC 4.0. This project converts them to GLB,
+cleans detached scan fragments, resizes photos and adds neutral stage surroundings.
+https://creativecommons.org/licenses/by-nc/4.0/
