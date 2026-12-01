@@ -12,7 +12,7 @@ version:
   name: "0.3.0"
   notes: "城迹·西安 0.3.0：三处景点十个站位，看点答题解锁解说，原生版与离线网页共用 GLB 模型。"
 build:
-  repo_url: ""
+  repo_url: "https://github.com/wangyangke/city-traces-xian"
   repo_visibility: "public"
   tech_stack: android_spatial
   ai_tool: "Codex CLI"
