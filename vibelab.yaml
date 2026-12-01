@@ -15,7 +15,7 @@ build:
   repo_url: ""
   repo_visibility: "public"
   tech_stack: android_spatial
-  ai_tool: ""
-  ai_model: ""
+  ai_tool: "Codex CLI"
+  ai_model: "gpt-6.2-astra"
   features: [hand_tracking]
   teammates: []
