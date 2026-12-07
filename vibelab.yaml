@@ -10,8 +10,8 @@ app:
   detail_images: [ vibelab-assets/detail-1.png, vibelab-assets/detail-2.png ]
   videos: []
 version:
-  name: "0.4.0"
-  notes: "城迹·西安 0.4.0：补齐开源 LICENSE；答题后即时给出对错反馈（状态色与对错标识，答错可重试）；单景点看点全部解锁后显示完成标识；新增兵马俑一号坑、城墙永宁门、大雁塔三处背景档案说明。三处景点站位、模型与答题玩法保持不变。"
+  name: "0.4.1"
+  notes: "城迹·西安 0.4.1：大雁塔塔内全景贴图由 6144×3072 降采样至 4096×2048（JPEG，无透明通道），其余站位、模型与答题玩法不变。"
 build:
   repo_url: "https://github.com/wangyangke/city-traces-xian"
   repo_visibility: "public"
