@@ -30,8 +30,10 @@
   function progress() {
     const points = site.views.filter(entry => entry.discovery);
     const completed = observed(site.id);
-    return copy.progress.replace("{seen}", points.filter(entry => completed.includes(entry.id)).length)
+    const done = points.every(entry => completed.includes(entry.id));
+    const text = copy.progress.replace("{seen}", points.filter(entry => completed.includes(entry.id)).length)
       .replace("{total}", points.length);
+    return done ? `${text} · ${copy.complete}` : text;
   }
   function labels() {
     const point = view.discovery;
@@ -42,7 +44,7 @@
     }
     return {
       cityName: city.name, district: site.district, siteName: site.name,
-      siteLead: site.lead, siteCover: site.cover, enterLabel: site.enterLabel, returnLabel: copy.returnLabel,
+      siteLead: site.lead, siteBrief: site.brief || "", siteCover: site.cover, enterLabel: site.enterLabel, returnLabel: copy.returnLabel,
       viewName: phase === "loading" ? copy.loading : phase === "error" ? copy.failed : view.name,
       viewCaption: phase === "tour" ? `${view.medium || site.medium || copy.sceneLabel} · ${copy.draghint}　${progress()}` : "",
       viewNote: phase === "tour" ? note : "", progress: progress(), inspectLabel: copy.discover,

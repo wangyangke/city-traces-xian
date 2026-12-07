@@ -37,6 +37,7 @@ class AssetVoyageRepository(private val assets: AssetManager) : VoyageRepository
         modelPath = json.getString("asset"),
         coverPath = json.getString("cover"),
         photogrammetry = json.optBoolean("photogrammetry"),
+        brief = json.optString("brief"),
         views = json.getJSONArray("views").mapObjects { view ->
             Viewpoint(view.getString("id"), view.getString("name"), view.position("eye"),
                 view.position("look"), view.getString("note"), view.optJSONObject("discovery")?.let(::discovery),

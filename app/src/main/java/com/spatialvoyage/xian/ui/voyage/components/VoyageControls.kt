@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.Button
+import com.pico.spatial.ui.design.ButtonColors
 import com.pico.spatial.ui.design.ButtonDefaults
 import com.pico.spatial.ui.design.Text
 import com.spatialvoyage.xian.domain.model.Site
@@ -25,14 +26,15 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun TourButton(
     label: String, selected: Boolean = false, enabled: Boolean = true,
-    onScene: Boolean = false, modifier: Modifier = Modifier, onClick: () -> Unit,
+    onScene: Boolean = false, modifier: Modifier = Modifier,
+    colors: ButtonColors? = null, onClick: () -> Unit,
 ) {
-    val colors = when {
+    val resolved = colors ?: when {
         selected -> ButtonDefaults.buttonColors(containerColor = VoyageColors.bronze, contentColor = VoyageColors.ink)
         onScene -> ButtonDefaults.buttonColors(containerColor = VoyageColors.ink, contentColor = VoyageColors.paper)
         else -> ButtonDefaults.buttonColors()
     }
-    Button(onClick = onClick, modifier = modifier, colors = colors, enabled = enabled) { Text(label) }
+    Button(onClick = onClick, modifier = modifier, colors = resolved, enabled = enabled) { Text(label) }
 }
 
 @Composable

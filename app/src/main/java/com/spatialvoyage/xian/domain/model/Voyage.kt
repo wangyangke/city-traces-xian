@@ -22,8 +22,12 @@ data class Site(
     val lead: String, val caption: String, val enterLabel: String,
     val modelPath: String, val coverPath: String, val views: List<Viewpoint>,
     val photogrammetry: Boolean = false,
+    val brief: String = "",
 ) {
     val observationCount = views.count { it.discovery != null }
+
+    fun isComplete(observed: Set<String>): Boolean =
+        views.all { it.discovery == null || it.id in observed }
 }
 
 data class City(val id: String, val name: String, val sites: List<Site>)

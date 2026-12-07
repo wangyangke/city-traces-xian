@@ -74,9 +74,14 @@ internal fun CatalogScreen(catalog: VoyageCatalog, history: TourHistory, modifie
                 Text(site.name, color = VoyageColors.ink, style = PicoTheme.typography.headlineMedium)
                 Text(if (failed) catalog.label("failed") else site.lead,
                     color = VoyageColors.ink, style = PicoTheme.typography.bodyLarge)
+                if (site.brief.isNotBlank()) {
+                    Text(site.brief, color = VoyageColors.ink, style = PicoTheme.typography.labelLarge)
+                }
+                val observed = history.observed(site.id)
                 if (site.observationCount > 0) {
-                    Text(catalog.progress(site, history.observed(site.id)), color = VoyageColors.ink,
-                        style = PicoTheme.typography.labelLarge)
+                    val progress = catalog.progress(site, observed)
+                    val heading = if (site.isComplete(observed)) "$progress · ${catalog.label("complete")}" else progress
+                    Text(heading, color = VoyageColors.ink, style = PicoTheme.typography.labelLarge)
                 }
             }
             TourButton(site.enterLabel, selected = true, enabled = !busy) {
