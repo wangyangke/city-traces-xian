@@ -2,7 +2,7 @@
 
 从西安导览进入兵马俑一号坑、城墙永宁门和大雁塔。永宁门与大雁塔外观采用摄影测量模型。大雁塔还有塔内 360° 实拍。一号坑以馆内照片作封面，坑道使用三维复原。点选看点并回答观察题，解锁解释和本地进度。PICO OS 6 原生版与离线网页共用 GLB。
 
-- [离线 Web 试玩](design/preview.html) · [PICO 0.3.0 测试 APK](releases/city-traces-xian-0.3.0-debug.apk)
+- [离线 Web 试玩](design/preview.html) · [PICO 0.4.0 测试 APK](releases/city-traces-xian-0.4.0-debug.apk)
 - [产品需求](docs/requirements.md) · [空间 UI](design/design-doc.md) · [开发计划](docs/development-plan.md)
 - [Tripo 近景陶俑](art/tripo/qin-warrior.glb) · [验收与素材来源](docs/verification.md)
 
