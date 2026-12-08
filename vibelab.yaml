@@ -10,8 +10,8 @@ app:
   detail_images: [ vibelab-assets/detail-1.png, vibelab-assets/detail-2.png ]
   videos: []
 version:
-  name: "0.4.3"
-  notes: "城迹·西安 0.4.3（相对线上 0.4.0 累计）：为七个看点解说补注经官方与地方志来源核对的史实背景（一号坑发现与军阵编成、永宁门沿革与瓮城防御、大雁塔始建缘起与形制地位）；0.4.2：新增跨景点总进度（已观察 x/10）、目录解析纯函数化并补 7 例单测、README 许可索引与看点计数订正。题干、答题选项、站位与场景模型不变。"
+  name: "0.4.4"
+  notes: "城迹·西安 0.4.4：启动器图标改为与后台市场图标同源，全密度再生 legacy 与 adaptive 图标。相对线上 0.4.0 累计：0.4.3 为七个看点解说补注经官方与地方志来源核对的史实背景；0.4.2 新增跨景点总进度（已观察 x/10）、目录解析纯函数化并补 7 例单测、README 许可索引与看点计数订正。题干、答题选项、站位与场景模型不变。"
 build:
   repo_url: "https://github.com/wangyangke/city-traces-xian"
   repo_visibility: "public"

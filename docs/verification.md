@@ -1,5 +1,13 @@
 # 模型与验收
 
+## 0.4.4 启动器图标同源修复
+
+- **根因**：云端 0.4.3 被驳回「安装包图标与后台图标不符」。APK launcher 图标为旧矢量 `drawable/ic_garden`（暗底 + 金门 glyph），与后台市场 `vibelab-assets/icon.png`（兵马俑大厅实拍）不同源。
+- **修复**：入库可复现脚本 `scripts/make_launcher_icon.py`，从后台 `icon.png`（1024×1024）同源纯缩小再生全密度图标。legacy 五密度（48/72/96/144/192px）全幅源图 cover；adaptive 前景全幅源图 cover 满 108dp 画布，背景为源图四角均值纯色，monochrome 层复用前景；`mipmap-anydpi-v26/ic_launcher.xml` 三层引用齐全。Manifest 图标改为 `@mipmap/ic_launcher`，旧矢量删除，全仓零残留。
+- **同源证据**：本地圆形/圆角方形蒙版模拟渲染与后台 icon.png 并排比对，构图、裁切与色彩一致（`_optimize/demo4/icon-fix-sims/`）。
+- **构建**：`:app:testDebugUnitTest` 11 例通过；`:app:assembleDebug` / `:app:assembleRelease` 构建成功；Lint 0 错误，告警 17 条（既有 11 条 + 本轮新增 6 条：5 条 `IconLauncherShape` 全幅填满方形、1 条 `ObsoleteSdkInt` v26 目录限定）；三份 GLB 字节未变；spec→catalog/preview 管线产物 0 diff。
+- **遗留待办**：真机桌面 launcher 实际蒙版裁切效果以设备渲染为准；真机读字距离、坐姿舒适度与持续运行性能尚未戴机复查。
+
 ## 0.4.3 看点史实补注
 
 - **补注范围**。七个看点解说在既有观察描述后追加史实背景，题干、选项、答案、站位说明与景点档案未改；三条纯观察描述（甲片形制、砖券工艺、塔内楼梯）不补注。

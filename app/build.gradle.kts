@@ -12,8 +12,8 @@ android {
         applicationId = "com.spatialvoyage.xian"
         minSdk = 35
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.4.3"
+        versionCode = 8
+        versionName = "0.4.4"
         ndk { abiFilters += "arm64-v8a" }
     }
     buildFeatures { compose = true }
