@@ -2,7 +2,7 @@
 
 从西安导览进入兵马俑一号坑、城墙永宁门和大雁塔。永宁门与大雁塔外观采用摄影测量模型。大雁塔还有塔内 360° 实拍。一号坑以馆内照片作封面，坑道使用三维复原。点选看点并回答观察题，解锁解释和本地进度。PICO OS 6 原生版与离线网页共用 GLB。
 
-- [离线 Web 试玩](design/preview.html) · [PICO 0.4.1 测试 APK](releases/city-traces-xian-0.4.1-debug.apk)
+- [离线 Web 试玩](design/preview.html) · [PICO 0.4.2 测试 APK](releases/city-traces-xian-0.4.2-debug.apk)
 - [产品需求](docs/requirements.md) · [空间 UI](design/design-doc.md) · [开发计划](docs/development-plan.md)
 - [Tripo 近景陶俑](art/tripo/qin-warrior.glb) · [验收与素材来源](docs/verification.md)
 
@@ -21,3 +21,7 @@ JDK 21、Android SDK 36、Kotlin 2.0.21、PICO Spatial SDK 6.1.9。目标设备�
 `tools/build_pit.py` 制作展厅、夯土隔梁与铺地，并组合几种陶俑的细节层级。`tools/place_tripo_warrior.mjs` 将独立 Tripo PBR 模型归一化到 1.77 米，校正足底与朝向，并在场景内替换两处前排位置。[原始 Tripo 模型](art/tripo/qin-warrior-source.glb) · [图生 3D 参考图](art/tripo/warrior-reference.png)
 
 `tools/build_scanned_landmark.py` 将 FUNES.WORLD 的 OBJ 和贴图整理成场景 GLB。它会清理脱离主体的碎片、校正朝向和比例，并将大雁塔的塔内实拍附加为单独站位。`tools/tone_pit.mjs` 校正一号坑三维环境的材质和天窗。素材、改动和复测记录见[模型与验收](docs/verification.md)。
+
+## 许可
+
+本项目源码采用 [Apache-2.0](LICENSE.txt)。第三方素材（摄影测量模型、封面照片、扫描陶俑等）的来源与许可见[模型与验收](docs/verification.md)。

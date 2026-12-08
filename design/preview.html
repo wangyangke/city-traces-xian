@@ -42,13 +42,13 @@ main { width:min(100%,var(--window-width)); }
  #stage-header { flex-wrap:wrap; }
 }
 </style>
-<main id="app" data-design-spec-revision="5"></main>
+<main id="app" data-design-spec-revision="6"></main>
 <script type="application/json" id="pico-design-spec">{
   "schemaVersion": "1.0",
   "metadata": {
     "projectName": "城迹 · 西安",
     "sourceMode": "product_doc",
-    "revision": 5
+    "revision": 6
   },
   "experience": {
     "subject": "城市遗址参观",
@@ -402,6 +402,7 @@ main { width:min(100%,var(--window-width)); }
       "kind": "layout",
       "children": [
         "catalog-header",
+        "city-progress",
         "city-options",
         "site-options",
         "catalog-visual",
@@ -1234,6 +1235,18 @@ main { width:min(100%,var(--window-width)); }
       },
       "bindings": {
         "text": "progress"
+      }
+    },
+    {
+      "id": "city-progress",
+      "kind": "text",
+      "content": "已观察 0/10",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "cityProgress"
       }
     }
   ],
@@ -8975,6 +8988,13 @@ void main() {
       .replace("{total}", points.length);
     return done ? `${text} · ${copy.complete}` : text;
   }
+  function cityProgress() {
+    const points = city.sites.flatMap(entry =>
+      entry.views.filter(view => view.discovery).map(view => ({site: entry.id, view: view.id})));
+    const done = points.filter(entry => observed(entry.site).includes(entry.view)).length;
+    const text = copy.progress.replace("{seen}", done).replace("{total}", points.length);
+    return points.length && done === points.length ? `${text} · ${copy.complete}` : text;
+  }
   function labels() {
     const point = view.discovery;
     let note = view.note;
@@ -8987,7 +9007,7 @@ void main() {
       siteLead: site.lead, siteBrief: site.brief || "", siteCover: site.cover, enterLabel: site.enterLabel, returnLabel: copy.returnLabel,
       viewName: phase === "loading" ? copy.loading : phase === "error" ? copy.failed : view.name,
       viewCaption: phase === "tour" ? `${view.medium || site.medium || copy.sceneLabel} · ${copy.draghint}　${progress()}` : "",
-      viewNote: phase === "tour" ? note : "", progress: progress(), inspectLabel: copy.discover,
+      viewNote: phase === "tour" ? note : "", progress: progress(), cityProgress: cityProgress(), inspectLabel: copy.discover,
       pointTitle: point ? copy.marker.replace("{title}", point.title) : "", hasPoint: phase === "tour" && Boolean(point),
       canInspect: phase === "tour" && Boolean(point) && !inspecting,
     };

@@ -37,6 +37,15 @@ data class VoyageCatalog(val cities: List<City>, val labels: Map<String, String>
     fun progress(site: Site, observed: Set<String>) = label("progress")
         .replace("{seen}", site.views.count { it.discovery != null && it.id in observed }.toString())
         .replace("{total}", site.observationCount.toString())
+
+    /** City-wide aggregate over discovery viewpoints only; derived per current city, no cross-city mix. */
+    fun cityProgress(city: City, observed: (siteId: String) -> Set<String>): Pair<Int, Int> {
+        val total = city.sites.sumOf { it.observationCount }
+        val seen = city.sites.sumOf { site ->
+            site.views.count { it.discovery != null && it.id in observed(site.id) }
+        }
+        return seen to total
+    }
 }
 
 data class ScenePose(val translation: Position, val yawDegrees: Float) {

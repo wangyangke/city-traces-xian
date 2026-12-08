@@ -45,6 +45,14 @@ internal fun CatalogScreen(catalog: VoyageCatalog, history: TourHistory, modifie
             Text(city.name, color = VoyageColors.ink, style = PicoTheme.typography.displayMedium)
             Text(site.district, color = VoyageColors.ink, style = PicoTheme.typography.titleMedium)
         }
+        val (totalSeen, totalTotal) = catalog.cityProgress(city, history::observed)
+        if (totalTotal > 0) {
+            val totalText = catalog.label("progress")
+                .replace("{seen}", totalSeen.toString())
+                .replace("{total}", totalTotal.toString())
+            val totalHeading = if (totalSeen == totalTotal) "$totalText · ${catalog.label("complete")}" else totalText
+            Text(totalHeading, color = VoyageColors.ink, style = PicoTheme.typography.labelLarge)
+        }
         if (catalog.cities.size > 1) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 catalog.cities.forEachIndexed { i, option ->

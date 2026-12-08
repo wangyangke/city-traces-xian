@@ -3,7 +3,7 @@
   "metadata": {
     "projectName": "城迹 · 西安",
     "sourceMode": "product_doc",
-    "revision": 5
+    "revision": 6
   },
   "experience": {
     "subject": "城市遗址参观",
@@ -357,6 +357,7 @@
       "kind": "layout",
       "children": [
         "catalog-header",
+        "city-progress",
         "city-options",
         "site-options",
         "catalog-visual",
@@ -1189,6 +1190,18 @@
       },
       "bindings": {
         "text": "progress"
+      }
+    },
+    {
+      "id": "city-progress",
+      "kind": "text",
+      "content": "已观察 0/10",
+      "textStyle": {
+        "typography": "caption",
+        "color": "ink"
+      },
+      "bindings": {
+        "text": "cityProgress"
       }
     }
   ],

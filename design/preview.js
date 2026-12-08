@@ -35,6 +35,13 @@
       .replace("{total}", points.length);
     return done ? `${text} · ${copy.complete}` : text;
   }
+  function cityProgress() {
+    const points = city.sites.flatMap(entry =>
+      entry.views.filter(view => view.discovery).map(view => ({site: entry.id, view: view.id})));
+    const done = points.filter(entry => observed(entry.site).includes(entry.view)).length;
+    const text = copy.progress.replace("{seen}", done).replace("{total}", points.length);
+    return points.length && done === points.length ? `${text} · ${copy.complete}` : text;
+  }
   function labels() {
     const point = view.discovery;
     let note = view.note;
@@ -47,7 +54,7 @@
       siteLead: site.lead, siteBrief: site.brief || "", siteCover: site.cover, enterLabel: site.enterLabel, returnLabel: copy.returnLabel,
       viewName: phase === "loading" ? copy.loading : phase === "error" ? copy.failed : view.name,
       viewCaption: phase === "tour" ? `${view.medium || site.medium || copy.sceneLabel} · ${copy.draghint}　${progress()}` : "",
-      viewNote: phase === "tour" ? note : "", progress: progress(), inspectLabel: copy.discover,
+      viewNote: phase === "tour" ? note : "", progress: progress(), cityProgress: cityProgress(), inspectLabel: copy.discover,
       pointTitle: point ? copy.marker.replace("{title}", point.title) : "", hasPoint: phase === "tour" && Boolean(point),
       canInspect: phase === "tour" && Boolean(point) && !inspecting,
     };
